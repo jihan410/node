@@ -1,0 +1,13 @@
+app = "your-app-name"
+primary_region = "sin"
+
+[build]
+  builder = "paketobuildpacks/builder:base"
+
+[processes]
+  app = "node node.js configure --panel https://botnexahost.xyz --key 62ce2397-5a4d-4426-8f70-e08ee5000b74 && node node.js"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
