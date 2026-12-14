@@ -1,13 +1,26 @@
-app = "your-app-name"
-primary_region = "sin"
+# fly.toml app configuration file generated for node-w66r4w on 2026-12-14T00:02:53Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'node-w66r4w'
+primary_region = 'sin'
 
 [build]
-  builder = "paketobuildpacks/builder:base"
+  builder = 'paketobuildpacks/builder:base'
 
 [processes]
-  app = "npm install && node node.js configure --panel https://botnexahost.xyz --key 62ce2397-5a4d-4426-8f70-e08ee5000b74 && node node.js"
+  app = 'npm install && node node.js configure --panel https://botnexahost.xyz --key 62ce2397-5a4d-4426-8f70-e08ee5000b74 && node node.js'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
 
 [[vm]]
-  memory = "256mb"
-  cpu_kind = "shared"
+  memory = '256mb'
+  cpu_kind = 'shared'
   cpus = 1
