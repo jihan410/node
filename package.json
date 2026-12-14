@@ -1,12 +1,5 @@
-
 {
-  "name": "botnexa-node-agent",
+  "name": "botnexa-node",
   "version": "1.0.0",
-  "private": true,
-  "engines": {
-    "node": ">=20"
-  },
-  "scripts": {
-    "start": "node node.js"
-  }
+  "main": "node.js"
 }
